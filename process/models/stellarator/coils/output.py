@@ -152,6 +152,12 @@ def write(
         data.stellarator.coil_thickness_to_radius_ratio,
     )
     po.ovarre(
+        stellarator.outfile,
+        "Coil toroidal thickness to plasma minor radius ratio",
+        "(coil_thickness_to_plasma_radius_ratio)",
+        data.stellarator.coil_thickness_to_plasma_radius_ratio,
+    )
+    po.ovarre(
         stellarator.outfile, "Minimum coil distance (m)", "(toroidalgap)", toroidalgap
     )
     po.ovarre(

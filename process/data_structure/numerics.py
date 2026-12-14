@@ -253,6 +253,7 @@ class NumericsData:
             "ECRH ignitability                ",  # Stellarator constraint
             "Fuel composition consistency     ",
             "Coil thickness/radius upper limit",  # Stellarator constraint
+            "Coil thickness/plasma radius upper limit",  # Stellarator constraint
         ]
     )
     """Labels describing constraint equations (corresponding itvs)<UL>
@@ -356,6 +357,7 @@ class NumericsData:
     * (91) Checking if the design point is ECRH ignitable
     * (92) D/T/He3 ratio in fuel sums to 1
     * (93) Stellarator coil thickness to radius ratio upper limit
+    * (94) Stellarator coil thickness to plasma minor radius ratio upper limit
     """
 
     ixc: list[int] = field(default_factory=lambda: np.array([0] * IPNVARS))

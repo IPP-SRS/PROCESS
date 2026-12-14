@@ -31,6 +31,13 @@ class StellaratorData:
     coil_thickness_to_radius_ratio: float = 0.0
     """Coil toroidal thickness (dx_tf_inboard_out_toroidal) to coil minor radius ratio"""
 
+    f_coil_thickness_to_plasma_radius_ratio: float = 0.5
+    """Maximum allowed ratio of coil toroidal thickness to plasma minor radius
+    (constraint 94)"""
+
+    coil_thickness_to_plasma_radius_ratio: float = 0.0
+    """Coil toroidal thickness (dx_tf_inboard_out_toroidal) to plasma minor radius ratio"""
+
     f_coil_shape: float = 0.0
     """Parameter required for coil scaling
     (min_plasma_coil_distance + stella_config_rminor_ref) / stella_config_coil_rminor

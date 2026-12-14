@@ -176,6 +176,10 @@ def calculate_coil_toroidal_thickness(data: DataStructure):
         data.tfcoil.dx_tf_inboard_out_toroidal / data.stellarator.r_coil_minor
     )
 
+    data.stellarator.coil_thickness_to_plasma_radius_ratio = (
+        data.tfcoil.dx_tf_inboard_out_toroidal / data.physics.rminor
+    )
+
 
 def calculate_coil_radial_thickness(data):
     """Thickness of inboard and outboard leg in radial direction"""
