@@ -38,6 +38,14 @@ class StellaratorData:
     coil_thickness_to_plasma_radius_ratio: float = 0.0
     """Coil toroidal thickness (dx_tf_inboard_out_toroidal) to plasma minor radius ratio"""
 
+    i_st_coil_turn_scaled: int = 0
+    """Switch for the size of the coil turn:
+
+    - =0 fixed turn (dx_tf_turn_general, dx_tf_turn_steel, dx_tf_turn_insulation)
+    - =1 turn, conduit and turn insulation scaled together, so that the current per
+      turn is c_tf_turn_max
+    """
+
     f_coil_shape: float = 0.0
     """Parameter required for coil scaling
     (min_plasma_coil_distance + stella_config_rminor_ref) / stella_config_coil_rminor

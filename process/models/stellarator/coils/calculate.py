@@ -498,6 +498,17 @@ def winding_pack_total_size(
     data.tfcoil.j_tf_wp = (
         coilcurrent * 1.0e6 / a_tf_wp_no_insulation
     )  # [A/m^2] winding pack current density
+    if data.stellarator.i_st_coil_turn_scaled == 1:
+        # The area fractions of the turn do not change, so the winding pack found
+        # above stays valid
+        turn_scale = (
+            np.sqrt(data.tfcoil.c_tf_turn_max / data.tfcoil.j_tf_wp)
+            / data.tfcoil.dx_tf_turn_general
+        )
+        data.tfcoil.dx_tf_turn_general *= turn_scale
+        data.tfcoil.dx_tf_turn_steel *= turn_scale
+        data.tfcoil.dx_tf_turn_insulation *= turn_scale
+        calculate_winding_pack_geometry(data)
     data.tfcoil.n_tf_coil_turns = a_tf_wp_no_insulation / (
         data.tfcoil.dx_tf_turn_general**2
     )  # estimated number of turns for a given turn size (not global). Take at least 1.

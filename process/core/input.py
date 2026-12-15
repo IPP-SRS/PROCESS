@@ -1067,6 +1067,7 @@ INPUT_VARIABLES = {
     "irefprop": InputVariable("fwbs", int, choices=[0, 1]),
     "i_hcd_calculations": InputVariable("current_drive", int, choices=[0, 1]),
     "i_pf_energy_storage_source": InputVariable("pf_power", int, range=(1, 3)),
+    "i_st_coil_turn_scaled": InputVariable("stellarator", int, choices=[0, 1]),
     "istell": InputVariable("stellarator", int, range=(0, 6)),
     "isthtr": InputVariable("stellarator", int, range=(1, 3)),
     "istore": InputVariable("pulse", int, range=(1, 3)),

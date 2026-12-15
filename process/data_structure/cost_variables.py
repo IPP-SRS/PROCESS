@@ -1,6 +1,8 @@
 from dataclasses import dataclass, field
 from enum import IntEnum
 
+import numpy as np
+
 
 class CostModels(IntEnum):
     """Enum for cost model selection"""
@@ -749,7 +751,7 @@ class CostData:
     """cost of reactor building (M$/m3)"""
 
     ucsc: list[float] = field(
-        default_factory=lambda: [
+        default_factory=lambda: np.array([
             600.0,
             600.0,
             300.0,
@@ -759,7 +761,7 @@ class CostData:
             300.0,
             1200.0,
             1200.0,
-        ]
+        ])
     )
     """cost of superconductor ($/kg)"""
 
